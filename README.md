@@ -1,167 +1,97 @@
-# <App Name>
+# Chit Track
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
-
----
-
-## Description
-
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+> **Name of the App:** Chit Track  
+> **Platform:** Android & Web (Flutter)  
+> **Latest Release:** `v1.0.0` — `apk/chit_track-1.0.0.apk` (48.6 MB)  
+> **Status:** Completed & Tested (`flutter analyze` 0 issues, `flutter test` 2/2 passed)
 
 ---
 
-## Outcome
+## 1. Name of the App
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+**Chit Track** — An offline-first mobile application designed to simplify the management of chit funds, groups, members, monthly contributions, auctions, payouts, reminders, reports, and local backups.
 
 ---
 
-## Technology Used
+## 2. Parameters
 
-| Category | Technology / Tool |
+| Parameter | Details |
 |---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+| **App Name** | Chit Track |
+| **Package Name** | `chit_track` |
+| **Version** | `1.0.0+1` |
+| **Framework** | Flutter `3.50.4` (Dart `3.14.4`) |
+| **Target Platforms** | Android (Release APK built), Web |
+| **Minimum Android Build** | Android SDK Platform 36, NDK `28.2.13676358`, JDK 17 |
+| **State Management** | `ChangeNotifier` (`ChitProvider`) |
+| **Local Storage** | `shared_preferences` (JSON serialization with offline backup & restore) |
+| **UI Design System** | Material 3 (Light & Dark themes, emerald teal `#0D9488` + warm amber `#F59E0B`) |
+| **Currency Format** | Indian Rupee (`₹`) with automatic `L` (lakh) & comma formatting |
+| **Navigation** | 4-tab `NavigationBar` (`Home`, `Groups`, `Members`, `Auctions`) |
 
 ---
 
-## Key Features
+## 3. Sequence of Coding
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
-
----
-
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
+1. **Data Models (`Source-Code/lib/models/`)** — Created `ChitGroup`, `Member`, `Contribution`, and `Auction` with JSON serialization (`toMap` / `fromMap` / `toJson` / `fromJson`).
+2. **Core Logic & Persistence (`Source-Code/lib/services/`)** — Built `ChitCalculator` (commission, dividend per member, winner payout, `₹` formatting) and `StorageService` (offline persistence with seed data, backup export, and JSON restore).
+3. **State Management (`Source-Code/lib/providers/`)** — Implemented `ChitProvider` with live auto-calculated metrics (`totalPoolValue`, `collectedThisMonth`, `pendingDues`, `overdueCount`) and full CRUD for groups, members, payments, auctions, and backups.
+4. **Theme & App Shell (`Source-Code/lib/theme/`, `app.dart`, `main.dart`)** — Configured Material 3 light/dark themes, animated `SplashScreen` with custom `ChitTrackLogo`, `AuthScreen` (Login & Register), and 4-tab bottom navigation.
+5. **Dashboard & Group Management (`Source-Code/lib/screens/`)** — Built `DashboardScreen` (hero balance card, status breakdown, quick actions, active groups, pending collections), `GroupsScreen`, `GroupDetailScreen`, and reusable `create_chit_group_dialog.dart` (create/edit/delete).
+6. **Member & Payment Workflows** — Implemented `MembersScreen`, `MemberRegistrationScreen`, `MemberProfileScreen` (monthly contribution details), `RecordPaymentScreen`, and `UnpaidMembersScreen` (with Paid/Pending/Overdue filters and reminder notifications).
+7. **Auctions, Payouts, Notifications & Reports** — Added `AuctionsScreen` (with payout turn queue), `PayoutHistoryScreen`, `NotificationsScreen` (with unread badge), `ReportsScreen` (monthly & group-wise breakdown), and `BackupScreen`.
+8. **Testing & Release Build** — Updated `widget_test.dart`, verified `flutter analyze` (0 issues) and `flutter test` (2/2 passed), and built `apk/chit_track-1.0.0.apk`.
 
 ---
 
-## App Icon (Optional)
+## 4. Technical Aspects
 
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+- **Architecture:** Clean separation into `models/`, `services/`, `providers/`, `theme/`, `widgets/`, and `screens/`.
+- **Offline-First Storage:** All data is persisted locally via `shared_preferences` and immediately available on launch without requiring internet connectivity.
+- **Backup & Restore:** Supports creating timestamped local snapshots, exporting formatted JSON to the clipboard, restoring from the latest snapshot, pasting external JSON backups, and resetting demo data.
+- **Automatic Calculations:** Every payment toggle, new contribution, or auction immediately recalculates total collections, pending dues, overdue counts, collection percentage, foreman commission, dividend per member, and winner payout.
+- **Quality & Build Verification:**
+  - `flutter analyze`: **No issues found**
+  - `flutter test`: **2/2 passed** (`ChitCalculator` unit test + `ChitTrackApp` navigation widget test)
+  - `flutter build apk --release`: **Succeeded (`48.6 MB`, tree-shaken Material Icons reduced by 99.4%)**
 
 ---
 
-## Latest Release & APK
+## 5. End User Aspects
 
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
-
----
-
-## Project Structure
-
-```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
-```
+- **Simple, Modern UI:** Clean emerald teal and warm amber Material 3 interface with light and dark theme toggle.
+- **Smooth Onboarding:** Branded animated splash screen followed by Login/Register with form validation and a *Continue as Guest* option.
+- **At-a-Glance Tracking:** Home dashboard highlights total pool value, collected amount, pending dues, and color-coded **Paid / Pending / Overdue** badges.
+- **Quick One-Tap Actions:** Mark member payments as paid/pending directly from the dashboard, group detail, member profile, or unpaid list.
+- **Transparent Auctions & Turns:** Shows eligible members waiting for their payout turn and automatically calculates bid dividends and winner payouts.
+- **Actionable Alerts & Reports:** Dedicated notifications screen with unread badge, payment reminder buttons (*Remind* / *Remind All*), and monthly/group-wise collection reports.
 
 ---
 
-## Getting Started (How to Run)
+## 6. Outcomes
 
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
+- **Functional Deliverable:** Complete, working Flutter mobile app with 13 screens covering the full chit fund lifecycle.
+- **Release Artifact:** Built release APK ready for installation at `apk/chit_track-1.0.0.apk` (`50,911,363` bytes).
+- **Reliability:** Zero analyzer warnings, passing automated tests, and safe offline persistence with backup/restore.
+- **Version Control:** All source code pushed cleanly to `origin/main` (`https://github.com/yogeshwaran25bsccs-svg/application-test.git`).
 
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
+---
 
-# 2. Install Flutter dependencies
+## Getting Started
+
+```powershell
 cd Source-Code
 flutter pub get
-
-# 3. Run the app
-flutter run
+flutter analyze
+flutter test
+flutter run -d chrome --web-port=8080
 ```
 
-### Build Release APK
-```bash
+### Build & Install Release APK
+
+```powershell
 cd Source-Code
 flutter build apk --release
+Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\apk\chit_track-1.0.0.apk
+adb install -r ..\apk\chit_track-1.0.0.apk
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
-
----
-
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
